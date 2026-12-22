@@ -917,6 +917,7 @@ def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db))
             EmailOtpModel.email == clean_email,
             EmailOtpModel.purpose == "FORGOT_PASSWORD",
             EmailOtpModel.is_verified.is_(True),
+            EmailOtpModel.expires_at > datetime.utcnow(),
         )
         .order_by(EmailOtpModel.created_at.desc())
         .first()
@@ -958,9 +959,13 @@ def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db))
     if not updated:
         raise HTTPException(status_code=404, detail="No registered account found.")
 
+    db.query(EmailOtpModel).filter(
+        EmailOtpModel.email == clean_email,
+        EmailOtpModel.purpose == "FORGOT_PASSWORD",
+    ).delete()
+
     db.commit()
     return {"updated": True, "email": clean_email}
-
 
 # ============================================================================
 # COMPANIES, PROJECTS, PAYMENTS, WHITELIST, BIDS & AWARD
