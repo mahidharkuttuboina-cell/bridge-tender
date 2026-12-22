@@ -32,7 +32,7 @@ import {
 // ============================================================================
 const INTRO_SEEN_STORAGE_KEY = 'bridgetender_intro_seen_v1';
 
-const API_BASE_URL = 'http://127.0.0.1:8000';
+const API_BASE_URL = 'https://bridge-tender.onrender.com';
 
 const LOCKED_PORTAL_STYLE = {
   headerBg: 'bg-[#0b162c]/95 border-amber-500/25',
